@@ -14,12 +14,16 @@ def resolve_output_dir():
     return os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 
+def resolve_output_path(output_dir):
+    return os.path.join(output_dir, "entry.txt")
+
+
 def write_entry():
     output_dir = resolve_output_dir()
     os.makedirs(output_dir, exist_ok=True)
     assert 1 <= len(TEXT) <= 1000
     assert TEXT.strip()
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    with open(resolve_output_path(output_dir), "w", encoding="utf-8") as f:
         f.write(TEXT)
 
 
